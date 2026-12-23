@@ -1,0 +1,18 @@
+﻿using UnityEngine;
+
+public class Map : MonoBehaviour
+{
+    private GameObject turretb;
+    private turret turretData;
+
+    public void OnMouseDown()
+    {
+        if(EventSystem.current.IsPointerOverGameObject()) return;   // 鼠标在UI上就不建造
+        turret selectedTurret = build.instance.turretData;
+        if (selectedTurret == null) return;   // 没在商店里选炮塔就不建造
+        if(turretb != null) return;   // 已经建造过炮塔就不建造
+        GameObject.Instantiate(selectedTurret.TurretPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity);   // 抬到地块顶面（半格）
+
+    }
+ 
+}

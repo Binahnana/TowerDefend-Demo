@@ -1,0 +1,204 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\unity\\\u9879\u76EE\\tower defend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\laser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\laser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\rigbody.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\rigbody.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\turret.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\turret.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\build.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\build.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\updateui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\updateui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\map.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\map.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\bullet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\bullet.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\gamemanger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\gamemanger.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\waypoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\waypoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|d:\\unity\\\u9879\u76EE\\tower defend\\assets\\scripts\\enemywaves.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\enemywaves.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Laser.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\Laser.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Laser.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\Laser.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Laser.cs",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAiwFYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T07:07:48.638Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "UpdateUi.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\UpdateUi.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\UpdateUi.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\UpdateUi.cs",
+              "RelativeToolTip": "Assets\\Scripts\\UpdateUi.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAUwLUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-19T02:17:36.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "build.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\build.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\build.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\build.cs",
+              "RelativeToolTip": "Assets\\Scripts\\build.cs",
+              "ViewState": "AgIAAJgAAAAAAAAAAAAkwBoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-17T01:17:25.01Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Bullet.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\Bullet.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Bullet.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\Bullet.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Bullet.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-17T08:53:58.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "rigbody.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\rigbody.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\rigbody.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\rigbody.cs",
+              "RelativeToolTip": "Assets\\Scripts\\rigbody.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAADwvz8AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-17T07:32:25.171Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Map.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\Map.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Map.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\Map.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Map.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-17T00:54:36.366Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "enemy.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\enemy.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\enemy.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\enemy.cs",
+              "RelativeToolTip": "Assets\\Scripts\\enemy.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAADwvy4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-15T06:44:32.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "turret.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\turret.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\turret.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\turret.cs",
+              "RelativeToolTip": "Assets\\Scripts\\turret.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAAwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T08:47:10.429Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GameManger.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\GameManger.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\GameManger.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\GameManger.cs",
+              "RelativeToolTip": "Assets\\Scripts\\GameManger.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA+wAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-15T07:39:19.199Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "waypoints.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\waypoints.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\waypoints.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\waypoints.cs",
+              "RelativeToolTip": "Assets\\Scripts\\waypoints.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-15T03:27:20.124Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "enemywaves.cs",
+              "DocumentMoniker": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\enemywaves.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\enemywaves.cs",
+              "ToolTip": "D:\\unity\\\u9879\u76EE\\tower defend\\Assets\\Scripts\\enemywaves.cs",
+              "RelativeToolTip": "Assets\\Scripts\\enemywaves.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-15T07:41:05.936Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

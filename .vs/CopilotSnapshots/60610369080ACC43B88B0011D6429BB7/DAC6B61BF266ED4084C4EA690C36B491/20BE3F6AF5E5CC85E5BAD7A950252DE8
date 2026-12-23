@@ -1,0 +1,90 @@
+﻿using UnityEngine;
+
+public class Map : MonoBehaviour
+{
+    private GameObject turretGO;     // 这个地块上生成出来的炮塔
+    private turret turretData;       // 这个地块上建的是哪种炮塔（数据）
+    public GameObject BuildEffects;  // 建造特效
+
+    /// <summary>这个地块上是不是已经有炮塔了</summary>
+    public bool HasTurret { get { return turretGO != null; } }
+
+    /// <summary>
+    /// 由 build（建造管理器）在点到这个地块时调用。
+    /// 注意：不再用 OnMouseDown —— 炮塔的攻击范围球（Is Trigger）会吃掉点击，
+    /// 所以改成由 build 用忽略 Trigger 的射线来找地块。
+    /// </summary>
+    public void Build()
+    {
+        if (turretGO != null) return;   // 已经有炮塔了就不建造
+        if (build.instance == null) return;   // 场景里没有建造管理器
+        if (turretData != null)    // 保险：已经有炮塔数据了就不建造
+        {
+            build.instance.Show(transform.position, false);  // 先隐藏炮塔信息面板，免得建造后还显示旧的炮塔信息
+        }
+        else
+        {
+            // 显示炮塔信息面板
+
+
+            BuildTurret(selectedTurret);
+        }
+    }
+
+    private void BuildTurret(turret _turretData)
+    {
+        turret selectedTurret = build.instance.turretData;
+        // 没在商店里选炮塔就不建造。注意 turretData 可能是场景里序列化出来的空副本
+        // （对象不为 null，但 TurretPrefab 为 null），所以两个都要判。
+        if (selectedTurret == null || selectedTurret.TurretPrefab == null) return;
+        if (_turretData == null) return;
+
+        // 预制体引用失效时（预制体被删除 / 重建过，Inspector 里显示 Missing）先报错返回，
+        // 否则 Instantiate 会抛 MissingReferenceException，而且钱已经被扣掉了
+        if (_turretData.TurretPrefab == null)
+        {
+            Debug.LogError("[Map] " + _turretData.Type + " 的 Turret Prefab 引用失效，请在 GameManger 的 Build 组件里重新拖一次预制体。");
+            return;
+        }
+
+        // 钱不够就不建造（IsEnough 内部会顺便让金额文字抖一下）
+        if (!build.instance.IsEnough(_turretData.Cost)) return;
+
+        build.instance.ChangeMoney(-_turretData.Cost);   // 扣钱
+
+        turretData = _turretData;
+        turretGO = GameObject.Instantiate(_turretData.TurretPrefab, transform.position + Vector3.up * 0.5f, Quaternion.identity);   // 抬到地块顶面（半格）
+
+        // 建造特效：放在炮塔上方一点，免得被炮塔模型挡住（没赋值就跳过，不影响炮塔生成）
+        if (BuildEffects == null) return;
+        GameObject effect = GameObject.Instantiate(BuildEffects, transform.position + Vector3.up * 1f, Quaternion.identity);
+
+        // 保险：把特效里所有 ParticleSystem 强制播一遍（含被禁用的子物体），避免"生成了但没播"
+        ParticleSystem[] particleSystems = effect.GetComponentsInChildren<ParticleSystem>(true);
+        for (int i = 0; i < particleSystems.Length; i++)
+        {
+            particleSystems[i].Clear();
+            particleSystems[i].Play(true);
+        }
+
+        Destroy(effect, 2f);   // 只爆一次：粒子寿命 1.5 秒，2 秒后清掉特效物体
+    }
+    private void OnMouseEnter()
+    {
+        // 鼠标悬停时，地块变色提示
+        Renderer rend = GetComponent<Renderer>();
+        if (rend != null && rend.material != null)
+        {
+            rend.material.color = Color.yellow;
+        }
+    }
+    private void OnMouseExit()
+    {
+        // 鼠标离开时，地块恢复原色
+        Renderer rend = GetComponent<Renderer>();
+        if (rend != null && rend.material != null)
+        {
+            rend.material.color = Color.white;
+        }
+    }
+}

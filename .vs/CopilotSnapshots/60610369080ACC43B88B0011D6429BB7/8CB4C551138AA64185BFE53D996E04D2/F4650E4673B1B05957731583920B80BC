@@ -1,0 +1,13 @@
+﻿using UnityEngine;
+
+public class Laser : rigbody
+{
+    public float damagePerSecond = 60f;   // 激光每秒伤害
+    public LineRenderer lineRenderer;     // 激光的线渲染器
+    protected override void attack()
+    {
+            transform target = GetTarget();
+        if (target!= null)
+
+    }
+}

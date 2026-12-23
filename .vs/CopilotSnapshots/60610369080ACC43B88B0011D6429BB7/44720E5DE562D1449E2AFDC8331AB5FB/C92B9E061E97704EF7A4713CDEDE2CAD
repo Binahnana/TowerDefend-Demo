@@ -1,0 +1,51 @@
+﻿using UnityEditor;
+using UnityEngine;
+
+// 子弹：由炮塔（rigbody.attack）生成，生成后立刻调用 Seek(目标) 告诉它追谁
+public class Bullet : MonoBehaviour
+{
+    public int damage = 10;            // 子弹伤害（等敌人有血量了再接到扣血上）
+    public float speed = 10f;          // 子弹速度
+    public float hitDistance = 0.5f;   // 离目标多近算命中
+    public float lifeTime = 5f;        // 保险：飞这么久还没命中就自己消失
+
+    private Transform target;          // 要追的目标
+    public GameObject explosionEffect;    // 爆炸特效预制体（Assets/prefab/Bullet/explosion.prefab）
+
+    /// <summary>由炮塔在生成子弹后调用，告诉子弹追谁</summary>
+    public void Seek(Transform _target)
+    {
+        target = _target;
+    }
+
+    void Start()
+    {
+        Destroy(gameObject, lifeTime);   // 防止子弹永远留在场景里
+    }
+
+    void Update()
+    {
+        // 目标已经被销毁（走到终点 / 被击杀）时 target 会变成 null —— 原来的空引用就出在这里
+        if (target == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        transform.LookAt(target.position);                               // 朝向目标
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);   // 向前飞
+        if (Vector3.Distance(transform.position, target.position) < 1)
+        { 
+        target.GetComponent<enemy>().TakeDamage();  // 命中后扣血
+        }
+
+            // 命中判定用距离，不用物理碰撞：子弹身上没有 Rigidbody，触发器也不会触发
+            if (Vector3.Distance(transform.position, target.position) <= hitDistance)
+        {
+            GameObject.Instantiate(explosionEffect, transform.position, transform.rotation,Quaternion.identity);   // 爆炸特效
+            // TODO: 敌人加血量后在这里扣血，例如 target.GetComponent<enemy>().TakeDamage(damage);
+            Destroy(gameObject);
+        }
+    }
+
+}

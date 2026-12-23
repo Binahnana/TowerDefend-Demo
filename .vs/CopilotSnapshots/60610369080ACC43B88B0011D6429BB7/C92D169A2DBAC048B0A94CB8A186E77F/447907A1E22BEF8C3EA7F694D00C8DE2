@@ -1,0 +1,16 @@
+﻿using NUnit.Framework;
+using UnityEngine;
+
+public class GameManger : MonoBehaviour
+{
+ public List<enemywaves> waves;
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        
+    }
+}

@@ -1,0 +1,17 @@
+﻿using UnityEngine;
+
+public class enemy : MonoBehaviour
+{
+    private int PointIndex = 0;
+    private Vector3 targetposition =Vector3.zero;
+    public float speed = 5f;
+    void Start()
+    {
+        targetposition = waypoints.Instance.GetWaypoint(PointIndex).position;
+    }
+
+    void Update()
+    {
+        transform.translat
+    }
+}

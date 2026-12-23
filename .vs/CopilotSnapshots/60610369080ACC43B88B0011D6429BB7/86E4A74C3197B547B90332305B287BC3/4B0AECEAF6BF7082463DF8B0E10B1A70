@@ -1,0 +1,27 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+public class GameManger : MonoBehaviour
+{
+ public List<enemywaves> waves;
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        
+    }
+    IEnumerator SpawnEnemy()
+    {
+        foreach (var wave in waves)
+        {
+            for (int i = 0; i < wave.count; i++)
+            {
+                GameObject.Instantiate(wave.enemyPrefab);
+            }
+        }
+    }
+}
+

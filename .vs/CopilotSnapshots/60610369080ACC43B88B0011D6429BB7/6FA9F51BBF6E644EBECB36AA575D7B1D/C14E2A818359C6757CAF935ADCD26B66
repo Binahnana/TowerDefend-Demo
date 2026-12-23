@@ -1,0 +1,41 @@
+﻿using UnityEngine;
+
+public class Laser : rigbody
+{
+    public float damagePerSecond = 60f;   // 激光每秒伤害
+    public LineRenderer lineRenderer;     // 激光的线渲染器
+    public Transform Startpoint;
+    protected override void attack()
+    {
+        lineRenderer.enabled = true;
+        Transform target = null;
+        for (int i = 0; i < Enemies.Count; i++)
+        {
+            if (Enemies[i] != null)
+            {
+                target = Enemies[i].transform;
+                break;
+            }
+        }
+
+        if (target == null)
+        {
+            if (lineRenderer != null) lineRenderer.enabled = false;
+            return;
+        }
+
+        if (lineRenderer != null)
+        {
+            lineRenderer.positionCount = 2;
+            lineRenderer.SetPosition(0, transform.position);
+            lineRenderer.SetPosition(1, target.position);
+            lineRenderer.enabled = true;
+        }
+
+        enemy targetEnemy = target.GetComponent<enemy>();
+        if (targetEnemy != null)
+        {
+            targetEnemy.TakeDamage(damagePerSecond * Time.deltaTime);
+        }
+    }
+}

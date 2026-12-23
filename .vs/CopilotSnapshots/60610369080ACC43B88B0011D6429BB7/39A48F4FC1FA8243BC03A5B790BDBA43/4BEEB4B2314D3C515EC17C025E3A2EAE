@@ -1,0 +1,70 @@
+﻿using TMPro;
+using UnityEngine;
+
+// 建造管理器：三种炮塔的数据都挂在这里，
+// Inspector 里会显示成 Standard Turret Data / Missile Turret Data / Laser Turret Data 三组。
+public class build : MonoBehaviour
+    
+{
+    public static build instance{ get; private set; }
+    public turret standardTurretData;
+    public turret missileTurretData;
+    public turret laserTurretData;
+    public turret turretData;
+    public TextMeshProUGUI moneyText;
+
+    [SerializeField] private int money = 1000;   // 实际金额（Inspector 里可以改初始值）
+
+    /// <summary>对外暴露的金额：外部直接改 Money，UI 上的数字会自动跟着变</summary>
+    public int Money
+    {
+        get { return money; }
+        set
+        {
+            money = value;
+            UpdateMoneyText();
+        }
+    }
+
+    public void Awake()
+    {
+        instance = this;
+        UpdateMoneyText();   // 开局先把钱数显示出来
+    }
+
+    private void UpdateMoneyText()
+    {
+        if (moneyText != null) moneyText.text = money.ToString();
+    }
+
+    public void StandardTurret(bool IsOn)
+    {
+        if (IsOn)
+        {
+            turretData = standardTurretData;
+        }
+    }
+    public void MissileTurret(bool IsOn)
+    {
+        if (IsOn)
+        {
+            turretData = missileTurretData;
+        }
+    }
+    public void LaserTurret(bool IsOn)
+    {
+        if (IsOn)
+        {
+            turretData = laserTurretData;
+        }
+    }
+    public bool IsEnoughMoney()
+    {
+        return turretData != null && turretData.Cost <= Money;
+    }
+    public bool ChangeMoney(int amount)
+    {
+      this.Money += amount;
+        moneyText.text = "$" +   Money.ToString();
+    }
+}

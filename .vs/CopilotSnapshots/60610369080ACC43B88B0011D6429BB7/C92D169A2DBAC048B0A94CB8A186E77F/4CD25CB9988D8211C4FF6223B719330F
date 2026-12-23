@@ -1,0 +1,51 @@
+﻿using UnityEngine;
+using UnityEngine.UI;
+
+// 炮塔信息面板：显示/隐藏靠 Animator 的 Bool 参数，位置由代码设置到炮塔上方
+public class UpdateUi : MonoBehaviour
+{
+    [Tooltip("Animator 里控制显示/隐藏的 Bool 参数名，必须和控制器里的名字一模一样")]
+    public string showParameter = "IsShow";
+
+    public Button button;    // 升级按钮：炮塔已经升级过就变灰
+
+    private Animator animator;
+
+    public void Awake()
+    {
+        animator = GetComponent<Animator>();
+        if (animator == null) animator = GetComponentInChildren<Animator>(true);
+
+        if (animator == null)
+            Debug.LogWarning("[UpdateUi] " + name + " 上没有 Animator，面板不会显示/隐藏动画。", this);
+    }
+
+    public void Start()
+    {
+        // 开局先强制收起：控制器的默认状态没有动画，面板会以 Inspector 里的 scale 露出来
+        if (animator != null) animator.SetBool(showParameter, false);
+
+        // 兜底：直接把缩放设成 0（和 hide.anim 的最后一帧一致），保证开局看不到面板
+        transform.localScale = Vector3.zero;
+    }
+
+    /// <param name="position">面板要出现的位置（世界坐标，一般放在炮塔上方）</param></param>
+    /// <param name="isUpdate">炮塔是否已经升级过：true 时升级按钮不可点</param>
+    public void show(Vector3 position, bool isUpdate)
+    {
+        if(transform.localScale != Vector3.zero$$transform.position == position)
+        {
+            hide(); 
+            return; // 先收起，避免开局被缩成 0 后再 show 就没动画了
+        } // 兜底：如果开局被缩成 0，就先恢复成 1
+        if (button != null) button.interactable = !isUpdate;
+        transform.position = position;   // 面板跟着地块走
+
+        if (animator != null) animator.SetBool(showParameter, true);
+    }
+
+    public void hide()
+    {
+        if (animator != null) animator.SetBool(showParameter, false);
+    }
+}

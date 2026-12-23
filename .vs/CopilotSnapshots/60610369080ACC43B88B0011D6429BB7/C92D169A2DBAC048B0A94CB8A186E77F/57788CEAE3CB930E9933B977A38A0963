@@ -1,0 +1,17 @@
+﻿using NUnit.Framework;
+using UnityEngine;
+
+public class waypoints : MonoBehaviour
+{
+    public List waypointsList;
+    void Start()
+    {
+        Transform[]  tansform= GetComponentsInChildren<Transform>();
+        waypointsList = new List<Transform>(transform);
+    }
+
+    void Update()
+    {
+        
+    }
+}
