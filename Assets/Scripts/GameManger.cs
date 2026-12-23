@@ -7,7 +7,9 @@ public class GameManger : MonoBehaviour
 {
     [Header("刷怪设置")]
     public Transform spawnPoint;          // 敌人出生点
-    public List<enemywaves> waves;        // 波次列表
+    public List<enemywaves> waves;        // 波次列表（同时作为 JSON 中 enemyId 对应的预制体来源）
+    [Tooltip("勾选后优先从 Assets/Resources/enemies.json 读取波次数据；读取失败时自动回退到下方 Inspector 列表")]
+    public bool useJsonWaves = true;
 
     [Header("时间设置")]
     public float startDelay = 0.5f;       // 开始刷怪前的等待
@@ -41,6 +43,59 @@ public class GameManger : MonoBehaviour
         StartCoroutine(SpawnWaves());
     }
 
+    /// <summary>
+    /// 解析最终要执行的波次列表：优先从 enemies.json 加载，并通过 Inspector 中已有预制体名称映射 enemyId。
+    /// </summary>
+    private List<enemywaves> ResolveActiveWaves()
+    {
+        if (!useJsonWaves) return waves;
+
+        List<WaveJsonData> jsonWaves = EnemyDataLoader.GetWaves();
+        if (jsonWaves == null || jsonWaves.Count == 0) return waves;
+
+        // 建立 预制体名称 -> Prefab 的映射表（例如 "1" -> 1.prefab, "2" -> 2.prefab）
+        Dictionary<string, GameObject> prefabMap = new Dictionary<string, GameObject>(System.StringComparer.OrdinalIgnoreCase);
+        if (waves != null)
+        {
+            for (int i = 0; i < waves.Count; i++)
+            {
+                if (waves[i] != null && waves[i].enemyPrefab != null)
+                {
+                    prefabMap[waves[i].enemyPrefab.name] = waves[i].enemyPrefab;
+                }
+            }
+        }
+
+        List<enemywaves> resolved = new List<enemywaves>(jsonWaves.Count);
+        for (int i = 0; i < jsonWaves.Count; i++)
+        {
+            WaveJsonData data = jsonWaves[i];
+            if (data == null) continue;
+
+            GameObject prefab = null;
+            if (!string.IsNullOrEmpty(data.enemyId))
+            {
+                prefabMap.TryGetValue(data.enemyId.Trim(), out prefab);
+            }
+
+            if (prefab == null)
+            {
+                Debug.LogWarning("[GameManger] enemies.json 第 " + (i + 1) + " 波的 enemyId=\"" + data.enemyId + "\" 在 Inspector 的 waves 预制体中找不到匹配项。");
+                continue;
+            }
+
+            resolved.Add(new enemywaves
+            {
+                enemyPrefab = prefab,
+                count = data.count,
+                rate = data.rate,
+                enable = data.enable
+            });
+        }
+
+        return resolved.Count > 0 ? resolved : waves;
+    }
+
     IEnumerator SpawnWaves()
     {
         if (spawnPoint == null)
@@ -48,7 +103,9 @@ public class GameManger : MonoBehaviour
             Debug.LogError("[GameManger] spawnPoint（出生点）没有赋值，刷怪已停止。请把一个 Transform 拖进去。");
             yield break;
         }
-        if (waves == null || waves.Count == 0)
+
+        List<enemywaves> activeWaves = ResolveActiveWaves();
+        if (activeWaves == null || activeWaves.Count == 0)
         {
             Debug.LogWarning("[GameManger] waves 列表是空的，不会生成任何敌人。");
             yield break;
@@ -56,9 +113,11 @@ public class GameManger : MonoBehaviour
 
         yield return new WaitForSeconds(startDelay);
 
-        for (int w = 0; w < waves.Count; w++)
+        for (int w = 0; w < activeWaves.Count; w++)
         {
-            enemywaves wave = waves[w];
+            if (GameOver.IsShown) yield break;
+
+            enemywaves wave = activeWaves[w];
 
             // 列表里的元素有可能被“清空”，所以每一项都要判空
             if (wave == null || !wave.enable || wave.enemyPrefab == null || wave.count <= 0)
@@ -75,6 +134,8 @@ public class GameManger : MonoBehaviour
 
             for (int i = 0; i < wave.count; i++)
             {
+                if (GameOver.IsShown) yield break;
+
                 // 从对象池获取敌人，替代 Instantiate
                 GameObject enemyGO = ObjectPoolManager.Instance.Get(wave.enemyPrefab, spawnPoint.position, Quaternion.identity);
                 if (enemyGO != null)
@@ -95,6 +156,8 @@ public class GameManger : MonoBehaviour
             float waited = 0f;
             while (CountAlive() > 0)
             {
+                if (GameOver.IsShown) yield break;
+
                 waited += Time.deltaTime;
                 if (waveTimeout > 0f && waited >= waveTimeout)
                 {
@@ -104,13 +167,17 @@ public class GameManger : MonoBehaviour
                 yield return null;
             }
 
+            if (GameOver.IsShown) yield break;
+
             activeWaveEnemies.Clear();
             GameEvents.RaiseWaveCleared(waveNumber);
             Debug.Log("[GameManger] 第 " + waveNumber + " 波已全部清除。");
 
-            if (waveInterval > 0f)
+            if (waveInterval > 0f && w < activeWaves.Count - 1)
                 yield return new WaitForSeconds(waveInterval);
         }
+
+        if (GameOver.IsShown) yield break;
 
         GameEvents.RaiseAllWavesCompleted();
         Debug.Log("[GameManger] 所有波次结束。");

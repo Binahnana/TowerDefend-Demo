@@ -3,6 +3,9 @@ using UnityEngine.UI;
 
 public class enemy : MonoBehaviour, IPoolable
 {
+    [Tooltip("对应 Assets/Resources/enemies.json 中的 id；留空会自动使用预制体名称（如 1 / 2）")]
+    public string configId;
+
     private int PointIndex = 0;
     private Vector3 targetposition = Vector3.zero;
     public float speed = 5f;
@@ -48,6 +51,34 @@ public class enemy : MonoBehaviour, IPoolable
         isDespawning = false;
     }
 
+    private void ApplyJsonConfig()
+    {
+        string lookupId = !string.IsNullOrEmpty(configId) ? configId.Trim() : ResolveDefaultId();
+
+        if (EnemyDataLoader.TryGetEnemyStat(lookupId, out EnemyStatData stat) && stat != null)
+        {
+            if (stat.maxHP > 0f)
+            {
+                maxHP = stat.maxHP;
+                HP = stat.maxHP;
+            }
+            if (stat.speed > 0f)
+            {
+                speed = stat.speed;
+            }
+        }
+    }
+
+    private string ResolveDefaultId()
+    {
+        PooledObject pooled = GetComponent<PooledObject>();
+        if (pooled != null && pooled.Prefab != null)
+        {
+            return pooled.Prefab.name;
+        }
+        return gameObject.name.Replace("(Clone)", "").Trim();
+    }
+
     private void ResetState()
     {
         initialized = true;
@@ -59,6 +90,9 @@ public class enemy : MonoBehaviour, IPoolable
         maxHP = initialMaxHP > 0f ? initialMaxHP : initialHP;
         if (maxHP <= 0f) maxHP = 1f;     // 防止下面除以 0
         HP = Mathf.Clamp(initialHP > 0f ? initialHP : maxHP, 0f, maxHP);
+
+        // 从 enemies.json 覆盖血量与速度配置
+        ApplyJsonConfig();
 
         waypoints wp = waypoints.Get();
         if (wp == null)

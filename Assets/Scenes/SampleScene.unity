@@ -221,6 +221,14 @@ MonoBehaviour:
     count: 6
     rate: 1
     enable: 1
+  - enemyPrefab: {fileID: 1676283030755292294, guid: 22956d61898514b44a00007972d0a57c, type: 3}
+    count: 12
+    rate: 0.8
+    enable: 1
+  - enemyPrefab: {fileID: 3681276260021441360, guid: 8b301595e8231ef47bdecebd802003f9, type: 3}
+    count: 10
+    rate: 0.7
+    enable: 1
   startDelay: 0.5
   minSpawnInterval: 0.5
   waveInterval: 3

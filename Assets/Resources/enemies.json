@@ -1,0 +1,46 @@
+{
+  "enemies": [
+    {
+      "id": "1",
+      "name": "FastEnemy",
+      "maxHP": 100,
+      "speed": 20
+    },
+    {
+      "id": "2",
+      "name": "SteadyEnemy",
+      "maxHP": 100,
+      "speed": 15
+    }
+  ],
+  "waves": [
+    {
+      "wave": 1,
+      "enemyId": "1",
+      "count": 8,
+      "rate": 1.0,
+      "enable": true
+    },
+    {
+      "wave": 2,
+      "enemyId": "2",
+      "count": 6,
+      "rate": 1.0,
+      "enable": true
+    },
+    {
+      "wave": 3,
+      "enemyId": "1",
+      "count": 12,
+      "rate": 0.8,
+      "enable": true
+    },
+    {
+      "wave": 4,
+      "enemyId": "2",
+      "count": 10,
+      "rate": 0.7,
+      "enable": true
+    }
+  ]
+}

@@ -33,6 +33,9 @@ public class GameOver : MonoBehaviour
 
     private bool shown;
 
+    /// <summary>结束页面是否已经显示（用于避免通关界面覆盖失败界面）</summary>
+    public static bool IsShown => instance != null && instance.shown;
+
     // 游戏一开始就把结束页藏起来（场景里它现在是勾选显示的状态）
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
