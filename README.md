@@ -55,35 +55,6 @@
 - `Victory.cs` 采用动态系统字体渲染中文「恭喜通关」，避免静态 SDF 字体缺字方框问题，并加入 `GameOver.IsShown` 互斥校验防止结算面板重叠。
 - 射线检测忽略 Trigger 碰撞体，防止已建造炮塔的射程球拦截地块点击。
 
-## 目录结构
-
-```text
-Assets/
-├── Resources/
-│   └── enemies.json           # 敌人属性与四波刷怪 JSON 配置
-├── Scenes/
-│   ├── Start.unity            # 主界面场景
-│   └── SampleScene.unity      # 关卡场景
-├── prefab/                    # 敌人、炮塔、子弹、特效、地块预制体
-├── animation/                 # UI 与按钮动画控制器
-└── Scripts/
-    ├── ObjectPoolManager.cs   # 通用对象池管理器与 IPoolable 接口
-    ├── GameEvents.cs          # 观察者模式事件总线
-    ├── EnemyDataConfig.cs     # JSON 配置数据模型与加载器
-    ├── GameManger.cs          # 波次刷怪管理器
-    ├── enemy.cs               # 敌人移动、受击、血条与回池
-    ├── Bullet.cs              # 追踪子弹与命中特效回池
-    ├── rigbody.cs             # 炮塔基类（瞄准、发弹、事件监听）
-    ├── Laser.cs               # 激光炮塔子类
-    ├── build.cs               # 建造与金币管理
-    ├── Map.cs                 # 地块交互（建造/升级/出售）
-    ├── UpdateUi.cs            # 炮塔升级/出售世界空间面板
-    ├── GameOver.cs            # 失败结算界面
-    ├── Victory.cs             # 通关结算界面（恭喜通关 + MENU）
-    ├── Menu.cs                # 主界面逻辑与按钮缩放修正
-    └── UIButtonPulse.cs       # 通用 uGUI 按钮相对缩放动效
-```
-
 ## 运行方式
 
 1. 使用 Unity Hub 打开本项目（推荐版本 **`6000.3.21f1`**）。
