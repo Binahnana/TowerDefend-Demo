@@ -3,9 +3,9 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 
-// 结束页面：敌人走到最后一个路点时调用 GameOver.Trigger()（enemy.cs 里已经调好）。
-// 场景里不用手动挂这个脚本 —— 游戏启动时下面那句 [RuntimeInitializeOnLoadMethod]
-// 会自动建一个管理器，并把场景里名字叫 "GameOver" 的物体（你的全屏 Image + End 文字）藏起来。
+// 结束页面：监听 GameEvents.OnGameOver 事件（也保留 GameOver.Trigger() 兼容直接调用）。
+// 场景里不用手动挂这个脚本 —— 通过 [RuntimeInitializeOnLoadMethod] 订阅 SceneManager.sceneLoaded，
+// 在每次进入/重开包含 "GameOver" 面板的关卡场景时自动初始化管理器并隐藏面板。
 public class GameOver : MonoBehaviour
 {
     public static GameOver instance;
@@ -36,16 +36,44 @@ public class GameOver : MonoBehaviour
     /// <summary>结束页面是否已经显示（用于避免通关界面覆盖失败界面）</summary>
     public static bool IsShown => instance != null && instance.shown;
 
-    // 游戏一开始就把结束页藏起来（场景里它现在是勾选显示的状态）
+    // 订阅场景加载事件：进入/重开包含 GameOver 面板的场景时自动初始化管理器并隐藏面板
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
-        if (instance != null) return;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        EnsureForScene(SceneManager.GetActiveScene());
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnsureForScene(scene);
+    }
+
+    private static void EnsureForScene(Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded) return;
+        if (instance != null && instance.gameObject.scene == scene && instance.isActiveAndEnabled) return;
+
+        GameObject[] roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            GameOver[] existingList = roots[i].GetComponentsInChildren<GameOver>(true);
+            for (int j = 0; j < existingList.Length; j++)
+            {
+                if (existingList[j] != null && existingList[j].isActiveAndEnabled)
+                {
+                    instance = existingList[j];
+                    return;
+                }
+            }
+        }
 
         // 这个场景里没有结束页面（比如 Start 场景）就不建管理器，免得每次都刷一条警告
-        if (FindPanelObject() == null) return;
+        if (FindPanelObject(scene) == null) return;
 
         GameObject go = new GameObject("GameOverManager");
+        SceneManager.MoveGameObjectToScene(go, scene);
         instance = go.AddComponent<GameOver>();
     }
 
@@ -77,7 +105,12 @@ public class GameOver : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null) instance = this;
+        if (instance != null && instance != this && instance.gameObject.scene == gameObject.scene)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
 
         if (panel == null) panel = FindPanel();
 
@@ -94,23 +127,31 @@ public class GameOver : MonoBehaviour
 
     private GameObject FindPanel()
     {
-        return FindPanelObject();
+        return FindPanelObject(gameObject.scene);
     }
 
-    /// <summary>找场景里的结束页面（面板可能是"未勾选"状态，所以要连未激活的物体一起找）</summary>
+    /// <summary>找当前激活场景里的结束页面（面板可能是"未勾选"状态，所以要连未激活的物体一起找）</summary>
     private static GameObject FindPanelObject()
     {
-        // 1) 先按名字找激活的物体
-        GameObject found = GameObject.Find("GameOver");
-        if (found != null) return found;
+        return FindPanelObject(SceneManager.GetActiveScene());
+    }
 
-        // 2) 找不到就再找一遍（包括未激活的物体）
-        GameObject[] all = Resources.FindObjectsOfTypeAll<GameObject>();
-        for (int i = 0; i < all.Length; i++)
+    /// <summary>在指定场景里精确查找名字叫 GameOver 的结束页面（包括未激活物体，避免误命中其他场景或预制体）</summary>
+    private static GameObject FindPanelObject(Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded) return null;
+
+        GameObject[] roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
         {
-            if (all[i].name != "GameOver") continue;
-            if (!all[i].scene.IsValid()) continue;   // 过滤掉 Project 里的预制体资源
-            return all[i];
+            Transform[] transforms = roots[i].GetComponentsInChildren<Transform>(true);
+            for (int j = 0; j < transforms.Length; j++)
+            {
+                if (transforms[j].name == "GameOver")
+                {
+                    return transforms[j].gameObject;
+                }
+            }
         }
 
         return null;
@@ -192,6 +233,11 @@ public class GameOver : MonoBehaviour
 
             Animator anim = b.GetComponent<Animator>();
             if (anim != null) anim.enabled = false;
+
+            if (b.transition == Selectable.Transition.Animation)
+            {
+                b.transition = Selectable.Transition.ColorTint;
+            }
 
             if (b.GetComponent<UIButtonPulse>() == null)
             {

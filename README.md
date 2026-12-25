@@ -10,6 +10,23 @@
   - `Assets/Scenes/SampleScene.unity`：关卡战斗场景
 - **项目定位**：学习与技术演示 Demo
 
+## 效果展示
+
+### 主界面
+游戏启动菜单场景（`Start.unity`），提供开始与退出入口。
+
+![主界面](docs/images/menu.png)
+
+### 关卡战斗与炮塔建造
+关卡战斗场景（`SampleScene.unity`），支持选择炮塔在地块上建造、升级或出售，并实时显示金币状态。
+
+![关卡战斗与炮塔建造](docs/images/gameplay-1.png)
+
+### 炮塔攻击与波次防御
+炮塔自动旋转瞄准并攻击波次敌人，配合敌人动态血条及命中/爆炸等特效反馈。
+
+![炮塔攻击与波次防御](docs/images/gameplay-2.png)
+
 ## 核心功能
 
 - **三种炮塔与升级/出售**
@@ -54,6 +71,7 @@
 - 修复主界面（`Start.unity`）按钮引用 `update.controller` 导致悬停/选中时缩放暴涨 6～9 倍的问题，改为在 `Menu.cs` 中使用 `UIButtonPulse` 做轻量相对缩放（悬停 `1.05x` / 按下 `0.975x`）。
 - `Victory.cs` 采用动态系统字体渲染中文「恭喜通关」，避免静态 SDF 字体缺字方框问题，并加入 `GameOver.IsShown` 互斥校验防止结算面板重叠。
 - 射线检测忽略 Trigger 碰撞体，防止已建造炮塔的射程球拦截地块点击。
+- `GameOver.cs` 与 `Victory.cs` 通过 `SceneManager.sceneLoaded` 在每次加载/重开关卡场景时自动初始化结算管理器并重置 `Time.timeScale`，确保从主菜单进入或重开后失败/通关结算界面正常触发。
 
 ## 运行方式
 

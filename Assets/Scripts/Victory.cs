@@ -32,21 +32,61 @@ public class Victory : MonoBehaviour
     private GameObject panel;
     private bool shown;
 
+    /// <summary>通关页面是否已经显示</summary>
+    public static bool IsShown => instance != null && instance.shown;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
     {
-        if (instance != null) return;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        EnsureForScene(SceneManager.GetActiveScene());
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnsureForScene(scene);
+    }
+
+    private static void EnsureForScene(Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded) return;
+        if (instance != null && instance.gameObject.scene == scene && instance.isActiveAndEnabled) return;
+
+        GameObject[] roots = scene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            Victory[] existingList = roots[i].GetComponentsInChildren<Victory>(true);
+            for (int j = 0; j < existingList.Length; j++)
+            {
+                if (existingList[j] != null && existingList[j].isActiveAndEnabled)
+                {
+                    instance = existingList[j];
+                    return;
+                }
+            }
+        }
 
         // 只在包含刷怪管理器（GameManger）的关卡场景中自动创建，避免在 Start 菜单场景创建
-        if (FindFirstObjectByType<GameManger>() == null) return;
+        bool hasGameManger = false;
+        for (int i = 0; i < roots.Length; i++)
+        {
+            if (roots[i].GetComponentInChildren<GameManger>(true) != null)
+            {
+                hasGameManger = true;
+                break;
+            }
+        }
+        if (!hasGameManger) return;
 
         GameObject go = new GameObject("VictoryManager");
+        SceneManager.MoveGameObjectToScene(go, scene);
         instance = go.AddComponent<Victory>();
     }
 
     private void Awake()
     {
-        if (instance != null && instance != this)
+        if (instance != null && instance != this && instance.gameObject.scene == gameObject.scene)
         {
             Destroy(gameObject);
             return;

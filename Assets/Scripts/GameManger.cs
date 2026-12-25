@@ -191,6 +191,7 @@ public class GameManger : MonoBehaviour
 
     public void OnExit()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("Start");
     }
 }

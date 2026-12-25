@@ -52,6 +52,7 @@ public class Menu : MonoBehaviour
 
     public void OnStart()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("SampleScene");
     }
 
